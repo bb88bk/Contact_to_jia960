@@ -1,0 +1,109 @@
+/* --- Tailwind 核心指令 --- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- 全局基础 --- */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #0b0218;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #d946ef;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #f0abfc;
+}
+
+/* --- 页面主体（只保留兜底颜色） --- */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: #0b0218;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* --- 默认按钮 --- */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #d946ef;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* --- 雪花下落动画 --- */
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* --- 真 · 轻量的 ❄ 字符雪花 --- */
+.snowflake {
+  position: absolute;
+  top: -10%;
+  pointer-events: none;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  /* 颜色和 font-size 由 React 内联 style 随机控制 */
+}
+
+/* 用字符 “❄” 作为雪花本体 */
+.snowflake::before {
+  content: '❄';
+}
+
+/* --- 强制深色模式（即使系统是浅色，也用我们的背景） --- */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #e5e7eb;
+    background-color: #0b0218 !important;
+  }
+  body {
+    background-color: #0b0218 !important;
+    background-image: url('https://telegraph-image-83p.pages.dev/file/BQACAgQAAyEGAATEik5HAANPaSWNrkNiK0b-ENfX0AyR1e0Cnu0AAhIbAALVVjBRgI8B7ILEHiY2BA.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  button {
+    background-color: #1a1a1a;
+  }
+  a:hover {
+    color: #f0abfc;
+  }
+}
